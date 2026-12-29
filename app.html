@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><title>Flip and Stretch</title>
+<script src="https://miro.com/app/static/sdk/v2/miro.js"></script>
+<style>
+ body{font:14px system-ui,sans-serif;margin:16px;color:#1c1c1e}
+ h3{font-size:13px;margin:18px 0 8px}
+ button{width:100%;padding:9px;margin:4px 0;border:1px solid #c7cad5;border-radius:6px;background:#fff;cursor:pointer}
+ button.primary{background:#4262ff;border-color:#4262ff;color:#fff}
+ button:disabled{opacity:.5;cursor:wait}
+ .row{display:flex;gap:8px}
+ label{display:block;margin:6px 0}
+ input[type=range]{width:100%}
+ input[type=number]{width:64px}
+ small{color:#666}
+</style>
+</head>
+<body>
+<label><input type="checkbox" id="replace"> Replace original (otherwise adds a copy)</label>
+
+<h3>Mirror</h3>
+<div class="row">
+ <button id="flipH">&#8596; Horizontal</button>
+ <button id="flipV">&#8597; Vertical</button>
+</div>
+
+<h3>Stretch by percent</h3>
+<label>Width <input type="number" id="wn" value="100" min="10" max="500">%
+ <input type="range" id="w" value="100" min="10" max="300"></label>
+<label>Height <input type="number" id="hn" value="100" min="10" max="500">%
+ <input type="range" id="h" value="100" min="10" max="300"></label>
+<button class="primary" id="stretch">Apply stretch</button>
+
+<h3>Stretch to fit a box</h3>
+<small>Draw a rectangle on the board, drag it to any proportions, then select it together with one image.</small>
+<button class="primary" id="fit">Fit image to box</button>
+
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

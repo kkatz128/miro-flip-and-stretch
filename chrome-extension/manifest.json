@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "name": "Miro Flip and Stretch grips",
+  "version": "0.1",
+  "description": "Adds flip buttons and edge stretch grips to a selected image in Miro.",
+  "content_scripts": [
+    { "matches": ["https://miro.com/app/board/*"], "js": ["overlay.js"], "run_at": "document_idle" }
+  ]
+}
